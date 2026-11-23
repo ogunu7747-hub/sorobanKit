@@ -28,6 +28,8 @@ import sys
 from pathlib import Path
 
 
+import utils.transport
+import utils.session
 def extract_test_cases(root: Path):
     """Collect test case definitions found under ``root``.
 

@@ -16,7 +16,6 @@ dist-ssr
 *.local
 
 # Editor directories and files
-.vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -41,3 +40,4 @@ postgres_dev_data/
 *.db
 *.db-shm
 *.db-wal
+config.bat

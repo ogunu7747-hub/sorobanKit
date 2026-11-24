@@ -4,9 +4,9 @@
   "private": true,
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "tsx watch server.js",
-    "dev:bootstrap": "node scripts/dev-bootstrap.js",
+    "start": "node init && node server.js",
+    "dev": "node init && tsx watch server.js",
+    "dev:bootstrap": "node init && node scripts/dev-bootstrap.js",
     "test": "jest --forceExit --maxWorkers=2",
     "test:bootstrap": "jest --forceExit --maxWorkers=1 --testPathPattern=dev-bootstrap",
     "test:coverage": "jest --coverage --forceExit --maxWorkers=2",
@@ -36,7 +36,11 @@
     "testEnvironment": "node",
     "collectCoverage": false,
     "coverageDirectory": "coverage",
-    "coverageReporters": ["text", "lcov", "json-summary"],
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "json-summary"
+    ],
     "coverageThreshold": {
       "global": {
         "statements": 78,
@@ -45,7 +49,9 @@
         "lines": 78
       }
     },
-    "setupFiles": ["./jest.setup.js"]
+    "setupFiles": [
+      "./jest.setup.js"
+    ]
   },
   "prisma": {
     "seed": "node scripts/seed.js"

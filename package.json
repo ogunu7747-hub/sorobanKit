@@ -4,7 +4,7 @@
   "description": "Backend API for Stellar DeFi application",
   "main": "src/index.js",
   "scripts": {
-    "start": "npm --prefix stellar-payment-platform start",
+    "start": "node init && npm --prefix stellar-payment-platform start",
     "lint": "eslint .",
     "prepare": "husky",
     "load:test": "artillery run artillery.yml",
@@ -26,7 +26,7 @@
     "image:verify": "node scripts/image/verify.js",
     "canary:deploy": "node scripts/canary/deploy.js",
     "repair:payments": "node scripts/repair-payments.js",
-    "dev:bootstrap": "node scripts/dev-bootstrap.js",
+    "dev:bootstrap": "node init && node scripts/dev-bootstrap.js",
     "contract:build": "node scripts/deploy.js build",
     "contract:deploy": "node scripts/deploy.js deploy",
     "contract:upgrade": "node scripts/deploy.js upgrade",
@@ -49,8 +49,15 @@
   },
   "jest": {
     "testEnvironment": "node",
-    "testMatch": ["**/tests/**/*.test.js"],
-    "collectCoverageFrom": ["src/**/*.js", "!src/index.js"],
-    "setupFilesAfterEach": ["<rootDir>/tests/setup.js"]
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/index.js"
+    ],
+    "setupFilesAfterEach": [
+      "<rootDir>/tests/setup.js"
+    ]
   }
 }
